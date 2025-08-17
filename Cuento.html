@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>El Ser Maravilloso</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=MedievalSharp&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'MedievalSharp', cursive;
+      color: #fff;
+    }
+    body.fondo-cuento {
+      position: relative;
+      min-height: 100vh;
+      background: url("gotico.png") no-repeat center center fixed;
+      background-size: cover;
+    }
+    body.fondo-cuento::before {
+      content: "";
+      position: absolute;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.4);
+      z-index:0;
+    }
+    .contenedor-cuento {
+      position: relative;
+      z-index:1;
+      background-color: rgba(0,0,0,0.0);
+      margin:50px auto;
+      padding:30px;
+      border-radius:15px;
+      max-width:800px;
+      border: 3px solid gold;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-family: 'UnifrakturCook', cursive;
+      text-align:center;
+      margin-bottom:20px;
+      font-size: 45px;
+      color: gold;
+      text-shadow: 2px 2px 5px #000;
+    }
+    p {
+      line-height:1.8;
+      font-size:22px;
+      color: #fff;
+      font-weight: bold;
+      text-shadow: 1px 1px 3px #000;
+    }
+    .botones {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .botones button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 10px;
+      background-color: rgb(242, 200, 12);
+      color: rgb(174, 169, 169);
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+    .botones button:hover { background-color: #557; }
+    .boton-salir { background-color: #c0392b; }
+    .boton-salir:hover { background-color: #e74c3c; }
+  </style>
+</head>
+<body class="fondo-cuento">
+  <div class="contenedor-cuento">
+    <h1>El Ser Maravilloso</h1>
+    <p id="cuento"></p>
+
+    <div class="botones">
+      <button onclick="location.href='formulario.html'">Inicio</button>
+      <button class="boton-salir" onclick="window.location.href='https://www.google.com.co'">Salir</button>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nombre = params.get("nombre");
+    const apellido = params.get("apellido");
+    const apodo = params.get("apodo");
+    const cabello = params.get("cabello");
+    const ojos = params.get("ojos");
+    const edad = params.get("edad");
+    const hobby = params.get("hobby");
+
+    const cuento = `Había una vez, no hace mucho tiempo, en un lugar no tan lejano, en una realidad no tan alterna, un ser extraordinario que era, es y será capaz de batallar por ti, que te ama y luchará por tu bienestar.
+Un ser con un cabello ${cabello} brillante, y unos ojos ${ojos} cuya mirada te genera confianza y seguridad.
+Es conocido(a) como ${apodo}, y es tan sabio(a), tan brillante, tan asertivo(a), que entiende que con solo ${hobby} contigo, puede mejorar tu día y sacar de ti la mejor sonrisa.
+Ha dado la vuelta al sol por casi ${edad} años, por eso tiene conocimientos y pensamientos tan profundos.
+En los momentos de angustia lo puedes llamar para que venga a tu auxilio, piensa en él o ella como una presencia majestuosa, enigmática y benevolente, con todas tus fuerzas di su nombre legendario ${nombre}, descendiente y heredero(a) del más glorioso linaje jamás conocido, de la ilustre casta de los ${apellido}.
+No es tan difícil, solo tienes que mirar a través del espejo y te maravillarás de su imagen y comprenderás cuánto poder posees.`;
+
+    document.getElementById("cuento").innerText = cuento;
+  </script>
+</body>
+</html>
